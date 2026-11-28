@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow | Student Planner</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/pro.css" />
+  <link rel="stylesheet" href="css/extra.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b1220" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <h2 class="logo">StudyFlow<span>.</span></h2>
+    <p class="menu-title" data-i18n="menu">MENU</p>
+    <nav>
+      <a href="#dashboard" class="active" data-i18n="nav_dash">⌂ Dashboard</a>
+      <a href="#tasks" data-i18n="nav_tasks">✓ My Tasks</a>
+      <a href="#planner" data-i18n="nav_planner">▦ Study Planner</a>
+      <a href="#notes" data-i18n="nav_notes">✎ Notes</a>
+      <a href="#focus" data-i18n="nav_focus">◷ Focus Timer</a>
+      <a href="#progress" data-i18n="nav_progress">▤ My Progress</a>
+    </nav>
+    <div class="sidebar-bottom" data-i18n="slogan">Stay focused. Keep growing.</div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <h1 data-i18n="title">Dashboard</h1>
+        <p data-i18n="subtitle">Welcome back! Ready to study?</p>
+      </div>
+      <div class="top-actions">
+        <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">🌙</button>
+        <select id="language" aria-label="Language">
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="ar">العربية</option>
+        </select>
+        <div class="avatar">S</div>
+      </div>
+    </header>
+
+    <section id="dashboard">
+      <div class="welcome-card">
+        <div>
+          <h2 data-i18n="welcome">Hello, Student! 👋</h2>
+          <p data-i18n="message">Organize your day and achieve your goals.</p>
+          <a href="#tasks" class="welcome-btn" data-i18n="button">View my tasks</a>
+        </div>
+        <div class="welcome-icon">📚</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><p data-i18n="s_total">Total Tasks</p><h2 id="totalTasks">0</h2><span data-i18n="s_total_d">All your tasks</span></div>
+        <div class="stat-card"><p data-i18n="s_done">Completed</p><h2 id="completedTasks">0</h2><span data-i18n="s_done_d">Tasks completed</span></div>
+        <div class="stat-card"><p data-i18n="s_left">Remaining</p><h2 id="remainingTasks">0</h2><span data-i18n="s_left_d">Tasks to do</span></div>
+        <div class="stat-card"><p data-i18n="s_prog">Progress</p><h2 id="progressValue">0%</h2><span data-i18n="s_prog_d">Your achievement</span></div>
+      </div>
+      <div class="dash-grid">
+        <div class="panel"><h3 data-i18n="d_ring">Overall progress</h3><div class="ring" id="ring"><b id="ringText">0%</b></div></div>
+        <div class="panel"><h3 data-i18n="d_due">Upcoming deadlines</h3><ul id="dueList" class="mini"></ul></div>
+        <div class="panel"><h3 data-i18n="d_sess">Today's study plan</h3><ul id="sessList" class="mini"></ul></div>
+      </div>
+      <div class="dash-grid b">
+        <div class="panel"><h3 data-i18n="x_week">Completed this week</h3><div id="weekChart" class="bars"></div></div>
+        <div class="panel">
+          <h3 data-i18n="x_streak">Streak</h3>
+          <div class="big"><span id="streak">0</span> <small data-i18n="x_days">days</small></div>
+          <h3 data-i18n="x_goal">Daily focus goal</h3>
+          <div class="progress-bar"><div id="goalBar"></div></div>
+          <p id="goalText" class="muted"></p>
+        </div>
+      </div>
+      <blockquote class="quote" id="quote"></blockquote>
+    </section>
+
+    <section id="tasks" class="content-section">
+      <h2 data-i18n="tasks">My Tasks</h2>
+      <p data-i18n="tasks_d">Manage your daily activities. Double-click a task to edit it.</p>
+      <form id="taskForm" class="task-form">
+        <input type="text" id="taskInput" data-i18n-ph="ph_task" placeholder="Enter a new task..." required />
+        <input type="date" id="dueInput" aria-label="Deadline" />
+        <select id="priority">
+          <option value="Low" data-i18n="p_low">Low</option>
+          <option value="Medium" data-i18n="p_med">Medium</option>
+          <option value="High" data-i18n="p_high">High</option>
+        </select>
+        <button type="submit" data-i18n="add_task">+ Add Task</button>
+      </form>
+      <div class="filters" id="filters">
+        <button class="chip active" data-filter="all" data-i18n="f_all">All</button>
+        <button class="chip" data-filter="active" data-i18n="f_active">To do</button>
+        <button class="chip" data-filter="done" data-i18n="f_done">Done</button>
+        <button class="chip" data-filter="high" data-i18n="f_high">High priority</button>
+      </div>
+      <div class="task-form">
+        <input type="search" id="searchInput" data-i18n-ph="x_search" placeholder="Search tasks..." />
+        <select id="sortBy">
+          <option value="added" data-i18n="x_s_added">Newest first</option>
+          <option value="due" data-i18n="x_s_due">Sort by deadline</option>
+          <option value="prio" data-i18n="x_s_prio">Sort by priority</option>
+        </select>
+      </div>
+      <div id="taskList" class="task-list"></div>
+    </section>
+
+    <section id="planner" class="content-section">
+      <h2 data-i18n="planner">Study Planner</h2>
+      <p data-i18n="planner_d">Organize your study sessions.</p>
+      <form id="plannerForm" class="task-form">
+        <input type="text" id="subjectInput" data-i18n-ph="ph_subject" placeholder="Subject name..." required />
+        <input type="time" id="studyTime" required />
+        <button type="submit" data-i18n="add_session">Add Session</button>
+      </form>
+      <div id="plannerList" class="task-list"></div>
+    </section>
+
+    <section id="notes" class="content-section">
+      <h2 data-i18n="x_notes">Quick notes</h2>
+      <p data-i18n="x_notes_d">Saved automatically in your browser.</p>
+      <textarea id="notesArea" rows="8" data-i18n-ph="x_notes_ph" placeholder="Write here..."></textarea>
+      <p id="notesCount" class="muted"></p>
+    </section>
+
+    <section id="focus" class="content-section">
+      <h2 data-i18n="focus">Focus Timer</h2>
+      <p data-i18n="focus_d">Pomodoro: 25 min focus, 5 min break.</p>
+      <div class="timer-card">
+        <div class="filters center">
+          <button class="chip active" data-mode="focus" data-i18n="m_focus">Focus</button>
+          <button class="chip" data-mode="break" data-i18n="m_break">Break</button>
+        </div>
+        <div id="timer">25:00</div>
+        <div class="timer-buttons">
+          <button id="startTimer" data-i18n="start">Start</button>
+          <button id="pauseTimer" data-i18n="pause">Pause</button>
+          <button id="resetTimer" data-i18n="reset">Reset</button>
+        </div>
+        <p id="sessionCount" class="muted"></p>
+      </div>
+    </section>
+
+    <section id="progress" class="content-section">
+      <h2 data-i18n="progress">My Progress</h2>
+      <p data-i18n="progress_d">Track your achievements.</p>
+      <div class="progress-card">
+        <h3 data-i18n="completion">Task completion</h3>
+        <div class="progress-bar"><div id="progressBar"></div></div>
+        <p id="progressText">0% completed</p>
+      </div>
+      <div class="task-form">
+        <button id="exportBtn" data-i18n="export">Export data</button>
+        <button id="importBtn" class="ghost" data-i18n="import">Import data</button>
+        <input type="file" id="importFile" accept="application/json" hidden />
+      </div>
+    </section>
+
+    <footer>© 2026 StudyFlow. Built with passion.</footer>
+  </main>
+</div>
+<script src="js/script.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/extra.js"></script>
+</body>
+</html>

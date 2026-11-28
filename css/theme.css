@@ -1,0 +1,114 @@
+/* StudyFlow big layout + dark mode. Loaded AFTER style.css */
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:17px;line-height:1.5}
+
+/* Sidebar: full height, fixed while scrolling */
+.sidebar{width:290px;position:sticky;top:0;height:100vh;padding:38px 26px}
+.logo{font-size:36px;margin-bottom:50px}
+.menu-title{font-size:13px;letter-spacing:1px;margin-bottom:18px}
+nav{gap:8px}
+nav a{font-size:17px;padding:16px 18px;border-radius:12px;font-weight:600}
+.sidebar-bottom{font-size:14px}
+
+/* Main area */
+.main-content{padding:48px 56px;max-width:1500px;margin:0 auto}
+.topbar{margin-bottom:38px}
+.topbar h1{font-size:40px}
+.topbar p{font-size:18px}
+.avatar{width:50px;height:50px;font-size:20px}
+.top-actions select{font-size:16px;padding:12px 14px}
+.icon-btn{padding:12px 16px;font-size:20px;background:#eff6ff;color:#2563eb}
+
+/* Hero */
+.welcome-card{padding:60px;border-radius:24px;margin-bottom:34px;
+  background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.25),transparent 45%),linear-gradient(120deg,#1d4ed8,#3b82f6 60%,#60a5fa)}
+.welcome-card h2{font-size:46px;margin-bottom:16px}
+.welcome-card p{font-size:20px;margin-bottom:30px}
+.welcome-btn{padding:17px 32px;font-size:17px;border-radius:12px}
+.welcome-icon{font-size:130px}
+
+/* Stats */
+.stats-grid{gap:26px;margin-bottom:46px}
+.stat-card{padding:32px;border-radius:18px;box-shadow:0 8px 24px rgba(37,99,235,.08);border-top:4px solid #2563eb}
+.stat-card p{font-size:17px;font-weight:600}
+.stat-card h2{font-size:54px;margin:14px 0 8px}
+.stat-card span{font-size:14px}
+
+/* Sections */
+.content-section{padding:44px;border-radius:22px;margin-bottom:34px;scroll-margin-top:30px;box-shadow:0 8px 24px rgba(15,23,42,.04)}
+.content-section h2{font-size:32px}
+.content-section p{font-size:17px}
+.task-form{gap:14px}
+.task-form input,.task-form select{padding:17px;font-size:16px;border-radius:12px;min-width:160px}
+button{padding:16px 28px;font-size:16px;border-radius:12px;font-weight:600}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.filters.center{justify-content:center}
+.chip{background:#eff6ff;color:#2563eb;padding:10px 20px;border-radius:30px;font-size:15px}
+.chip.active{background:#2563eb;color:#fff}
+.ghost{background:#eff6ff;color:#2563eb}
+.muted{color:#94a3b8;font-size:15px}
+
+/* Tasks */
+.task-list{gap:14px}
+.task-item{padding:22px;border-radius:14px;font-size:18px}
+.task-item input[type=checkbox]{width:22px;height:22px}
+.task-meta{display:flex;flex-direction:column;gap:4px}
+.due{font-size:14px;color:#94a3b8}
+.due.late{color:#dc2626;font-weight:700}
+.priority{font-size:13px;padding:7px 14px;border-radius:20px;font-weight:700}
+.priority.High{background:#fee2e2;color:#dc2626}
+.priority.Medium{background:#fef3c7;color:#b45309}
+.delete-btn{padding:10px 18px}
+.empty{text-align:center;color:#94a3b8;padding:30px}
+
+/* Timer + progress */
+.timer-card{padding:50px;border-radius:22px}
+#timer{font-size:130px;margin:20px;letter-spacing:4px;font-variant-numeric:tabular-nums}
+.timer-buttons{gap:16px}
+.timer-buttons button{padding:18px 40px;font-size:18px}
+.progress-card{padding:34px;border-radius:18px}
+.progress-bar{height:22px;margin:24px 0}
+footer{font-size:15px;padding:34px}
+
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+
+/* Tablet and phone */
+@media (max-width:1000px){
+  .app{flex-direction:column}
+  .sidebar{position:static;width:100%;height:auto;padding:22px}
+  .logo{margin-bottom:18px;font-size:30px}
+  nav{flex-direction:row;flex-wrap:wrap}
+  nav a{padding:12px 14px;font-size:15px}
+  .sidebar-bottom{display:none}
+  .main-content{padding:26px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .welcome-card{padding:34px}
+  .welcome-card h2{font-size:32px}
+  .welcome-icon{font-size:70px}
+  .topbar h1{font-size:30px}
+  #timer{font-size:80px}
+}
+@media (max-width:600px){
+  .stats-grid{gap:12px}
+  .stat-card{padding:20px}
+  .stat-card h2{font-size:38px}
+  .content-section{padding:22px}
+  .task-item{flex-wrap:wrap}
+  .welcome-icon{display:none}
+  #timer{font-size:60px}
+}
+
+/* Dark mode */
+[data-theme="dark"] body{background:#0f172a;color:#e2e8f0}
+[data-theme="dark"] .sidebar,[data-theme="dark"] .content-section,[data-theme="dark"] .stat-card,
+[data-theme="dark"] .top-actions select,[data-theme="dark"] .task-form input,[data-theme="dark"] .task-form select{background:#1e293b;border-color:#334155;color:#e2e8f0}
+[data-theme="dark"] nav a:hover,[data-theme="dark"] nav a.active,[data-theme="dark"] .timer-card,
+[data-theme="dark"] .icon-btn,[data-theme="dark"] .chip,[data-theme="dark"] .ghost{background:#273449;color:#93c5fd}
+[data-theme="dark"] .chip.active{background:#2563eb;color:#fff}
+[data-theme="dark"] .progress-card{background:#273449}
+[data-theme="dark"] .progress-bar{background:#334155}
+[data-theme="dark"] .task-item{border-color:#334155}
+[data-theme="dark"] .priority{background:#273449;color:#93c5fd}
+[data-theme="dark"] .priority.High{background:#451a1a;color:#fca5a5}
+[data-theme="dark"] .priority.Medium{background:#422d0a;color:#fcd34d}
+[data-theme="dark"] .delete-btn{background:#451a1a;color:#fca5a5}
+[dir="rtl"] .sidebar{border-right:0;border-left:1px solid #e8edf5}

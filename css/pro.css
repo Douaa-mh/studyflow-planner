@@ -1,0 +1,48 @@
+/* StudyFlow professional layer. Loaded after style.css and theme.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif;background:#f1f5f9;letter-spacing:-.01em}
+
+/* Dark navy sidebar */
+.sidebar{background:#0b1220;border:0}
+.logo{color:#fff}.logo span{color:#3b82f6}
+.menu-title{color:#64748b}
+nav a{color:#94a3b8}
+nav a:hover{background:#162033;color:#fff}
+nav a.active{background:#162033;color:#fff;box-shadow:inset 3px 0 0 #3b82f6}
+.sidebar-bottom{color:#64748b;border-top:1px solid #1e293b;padding-top:20px}
+
+/* Sticky top bar */
+.topbar{position:sticky;top:0;z-index:5;background:rgba(241,245,249,.88);backdrop-filter:blur(10px);padding:18px 0;margin-bottom:26px}
+.topbar h1{font-weight:800;letter-spacing:-.03em}
+
+/* Clean bordered surfaces */
+.stat-card,.content-section,.panel{border:1px solid #e2e8f0;box-shadow:none}
+.stat-card{border-top:1px solid #e2e8f0}
+.stat-card h2{color:#0f172a}
+.welcome-card{border-radius:20px}
+
+/* New dashboard panels */
+.dash-grid{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:26px;margin-bottom:34px}
+.panel{background:#fff;border-radius:18px;padding:30px}
+.panel h3{font-size:18px;margin-bottom:22px}
+.ring{--p:0;width:170px;height:170px;border-radius:50%;margin:0 auto;display:grid;place-items:center;
+  background:conic-gradient(#2563eb calc(var(--p)*1%),#e2e8f0 0)}
+.ring::before{content:"";grid-area:1/1;width:128px;height:128px;border-radius:50%;background:#fff}
+.ring b{grid-area:1/1;z-index:1;font-size:34px;font-weight:800}
+.mini{list-style:none;display:flex;flex-direction:column;gap:12px}
+.mini li{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid #e2e8f0;border-radius:12px;font-size:16px}
+.mini small{color:#64748b;font-weight:600;white-space:nowrap}
+.mini .late small{color:#dc2626}
+.mini .none{color:#94a3b8;border-style:dashed;justify-content:center}
+
+/* Dark mode for the new parts */
+[data-theme="dark"] body{background:#0f172a}
+[data-theme="dark"] .topbar{background:rgba(15,23,42,.88)}
+[data-theme="dark"] .stat-card,[data-theme="dark"] .content-section,[data-theme="dark"] .panel{background:#111c31;border-color:#1e293b}
+[data-theme="dark"] .stat-card h2{color:#f1f5f9}
+[data-theme="dark"] .ring{background:conic-gradient(#3b82f6 calc(var(--p)*1%),#334155 0)}
+[data-theme="dark"] .ring::before{background:#111c31}
+[data-theme="dark"] .mini li{border-color:#334155}
+[data-theme="dark"] .mini small{color:#94a3b8}
+
+@media (max-width:1000px){.dash-grid{grid-template-columns:1fr}.topbar{position:static}}

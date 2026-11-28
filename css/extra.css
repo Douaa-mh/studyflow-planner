@@ -1,0 +1,18 @@
+/* Extra widgets: weekly chart, streak, goal, quote, notes */
+.dash-grid.b{grid-template-columns:2fr 1fr}
+.bars{display:flex;align-items:flex-end;gap:14px;height:200px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:14px;color:#64748b}
+.bar{width:100%;max-width:48px;min-height:6px;background:#2563eb;border-radius:8px 8px 0 0;transition:height .4s}
+.bar.zero{background:#e2e8f0}
+.big{font-size:54px;font-weight:800;margin-bottom:26px}
+.big small{font-size:18px;font-weight:600;color:#64748b}
+#goalBar{height:100%;width:0;background:#2563eb;transition:.4s}
+.quote{font-size:22px;font-weight:600;padding:30px 36px;border:1px solid #e2e8f0;border-left:5px solid #2563eb;background:#fff;border-radius:14px;margin-bottom:34px}
+[dir="rtl"] .quote{border-left:1px solid #e2e8f0;border-right:5px solid #2563eb}
+textarea{width:100%;padding:18px;font:inherit;border:1px solid #e2e8f0;border-radius:12px;resize:vertical;outline:none}
+textarea:focus{border-color:#2563eb}
+[data-theme="dark"] .bar.zero{background:#334155}
+[data-theme="dark"] .bar-col,[data-theme="dark"] .big small{color:#94a3b8}
+[data-theme="dark"] .quote{background:#111c31;border-color:#1e293b;border-left-color:#3b82f6;color:#e2e8f0}
+[data-theme="dark"] textarea{background:#1e293b;border-color:#334155;color:#e2e8f0}
+@media (max-width:1000px){.dash-grid.b{grid-template-columns:1fr}}
