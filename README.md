@@ -2,7 +2,7 @@
 
 A student planner to manage tasks, study sessions and focus time. Pure HTML, CSS and JavaScript, no dependencies.
 
-**Live demo:** https://YOUR-USERNAME.github.io/studyflow-planner/
+**Live demo:** https://Douaa-mh.github.io/studyflow-planner/
 
 ![screenshot](assets/screenshot.png)
 
